@@ -29,6 +29,25 @@ export const register = async (req, res) => {
       role: role || "user",
     });
 
+//      const hashedPassword = await hashPassword(password);
+
+//     const user = await UserModel.create(
+//       { username, email, password: hashedPassword, role, profile },
+//       { include: [{ model: ProfileModel, as: "profile" }] },
+//     );
+
+//     const { password: _password, ...data } = user.toJSON();
+//     return res
+//       .status(201)
+//       .json({ message: "Usuario registrado correctamente", data });
+//   } catch (error) {
+//     console.error(error);
+//     return res
+//       .status(500)
+//       .json({ message: "Error interno del servidor", data: null });
+//   }
+// };
+
     
     await Profile.create({
       userId: user.id,
