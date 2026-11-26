@@ -32,4 +32,30 @@ export const Article = sequelize.define(
     },
   },
   { timestamps: true, paranoid: true, tableName: "Articles" },
+
+
+
+// RELACIÓN 1:N (Uno a Muchos)
+
+// User.hasMany: Un usuario tiene muchos artículos.
+// Article.belongsTo: Un artículo pertenece a un solo usuario (autor).
+// La clave foránea (userId) se guarda en la tabla Article.
+// User.hasMany(Article, { foreignKey: "userId", as: "articles", onDelete: "CASCADE" });
+// Article.belongsTo(User, { foreignKey: "userId", as: "author" });
+
+
+// RELACIÓN N:M (Muchos a Muchos) -> Article ↔ Tag
+
+// Se usa la tabla intermedia ArticleTag (through).
+// Article.belongsToMany(Tag, {
+//   through: ArticleTag,
+//   foreignKey: "articleId",
+//   as: "tags",
+//   onDelete: "CASCADE",
+// });
+// Tag.belongsToMany(Article, {
+//   through: ArticleTag,
+//   foreignKey: "tagId",
+//   as: "articles",
+// });
 );

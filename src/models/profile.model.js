@@ -35,4 +35,12 @@ export const Profile = sequelize.define(
     birthDate: { type: DataTypes.DATE, allowNull: true },
   },
   { timestamps: true, tableName: "Profiles" },
+
+
+// RELACIÓN 1:1 (Uno a Uno)
+// User.hasOne: Un usuario tiene un solo perfil.
+// Profile.belongsTo: Un perfil pertenece a un solo usuario.
+// La clave foránea (userId) se guarda en la tabla Profile.
+// User.hasOne(Profile, { foreignKey: "userId", as: "profile" });
+// Profile.belongsTo(User, { foreignKey: "userId", as: "user" });
 );
