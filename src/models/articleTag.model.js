@@ -18,4 +18,11 @@ export const ArticleTag = sequelize.define(
     },
   },
   { timestamps: true, tableName: "ArticleTags" },
+
+
+
+  //TODO 2: Relacionar `UserModel` y `PlaylistModel` (1:N, en ambos sentidos): un usuario tiene muchas playlists y cada playlist pertenece a un usuario. Alias: `playlists` (desde `UserModel`) y `owner` (desde `PlaylistModel`). La relación debe usar el campo `owner_id` de `PlaylistModel` para unirlos.
+// UserModel.hasMany(PlaylistModel, { as: "playlists", foreignKey: "owner_id" });
+// PlaylistModel.belongsTo(UserModel, { as: "owner", foreignKey: "owner_id" });
+
 );
